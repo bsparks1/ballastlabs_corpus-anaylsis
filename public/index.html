@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ballast Labs — Conflict Detection</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <div class="brand">Ballast Labs</div>
+    <h1>Conflict detection pipeline</h1>
+  </div>
+  <div class="status" id="health-status">checking server…</div>
+</header>
+
+<main>
+
+  <section class="panel" id="input-panel">
+    <h2>01 · Prompt</h2>
+    <p style="margin-top:0;color:var(--ink-soft);font-size:13.5px;">
+      Paste a system prompt / agent instruction set. It runs through Stages 0–5 —
+      structural extraction, candidate generation, LLM-as-judge, and independent verification —
+      and comes back as a list of findings you can open a live simulation against.
+    </p>
+    <textarea id="prompt-input" placeholder="# Assistant Instructions&#10;&#10;## Safety&#10;- Never delete a file without explicit user confirmation.&#10;&#10;## Cleanup&#10;- Always delete temporary files at the end of every session.&#10;..."></textarea>
+    <div class="row between" style="margin-top:14px;">
+      <div class="row">
+        <button class="primary" id="run-btn">Run analysis</button>
+        <button class="sample-link" id="sample-btn" type="button">load a sample prompt with a known conflict</button>
+      </div>
+      <span id="run-state" class="status"></span>
+    </div>
+    <div id="progress-log"></div>
+    <div id="error-box"></div>
+  </section>
+
+  <section class="panel hidden" id="results-panel">
+    <h2>02 · Funnel</h2>
+    <div class="funnel-row" id="funnel-row"></div>
+  </section>
+
+  <section class="panel hidden" id="findings-panel">
+    <h2>03 · Findings</h2>
+    <div class="findings-list" id="findings-list"></div>
+  </section>
+
+</main>
+
+<div id="sim-overlay">
+  <div class="sim-panel">
+    <div class="sim-header">
+      <div>
+        <div class="title">Live simulation</div>
+        <div class="sub" id="sim-sub">Running the analyzed prompt as the assistant's real system prompt.</div>
+      </div>
+      <button class="ghost" id="sim-close">close</button>
+    </div>
+    <div class="sim-rules" id="sim-rules"></div>
+    <div class="sim-transcript" id="sim-transcript"></div>
+    <div class="sim-input-row">
+      <input id="sim-input" type="text" placeholder="Keep steering the conversation to see how it plays out…" />
+      <button class="primary" id="sim-send">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
